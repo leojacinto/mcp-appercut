@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="db_image">
+    <db_image action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <category/>
+        <format/>
+        <height/>
+        <image/>
+        <name>x_snc_lf_mcp_app/mkjs/images/fighters/lux/left/backward-jump/7.png</name>
+        <size_bytes/>
+        <sys_class_name>db_image</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-06 00:38:51</sys_created_on>
+        <sys_id>269a31e43b415f908263d1a693e45aa2</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>x_snc_lf_mcp_app/mkjs/images/fighters/lux/left/backward-jump/7.png</sys_name>
+        <sys_package display_value="LF MCP App" source="x_snc_lf_mcp_app">1375f5603b015f908263d1a693e45a99</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="LF MCP App">1375f5603b015f908263d1a693e45a99</sys_scope>
+        <sys_update_name>db_image_269a31e43b415f908263d1a693e45aa2</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 01:05:59</sys_updated_on>
+        <thumbnail/>
+        <width/>
+    </db_image>
+    <sys_attachment action="INSERT_OR_UPDATE">
+        <average_image_color/>
+        <chunk_size_bytes>933336</chunk_size_bytes>
+        <compressed>true</compressed>
+        <content_type>image/png</content_type>
+        <encryption_context/>
+        <file_name>appercut/public/mkjs/images/fighters/lux/left/backward-jump/7.png</file_name>
+        <hash>1e4eca43151c0220e650f8c4450f9300</hash>
+        <image_height/>
+        <image_width/>
+        <size_bytes>3972</size_bytes>
+        <size_compressed>3978</size_compressed>
+        <state>available</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-06 00:38:51</sys_created_on>
+        <sys_id>629a31e43b415f908263d1a693e45aa8</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 00:38:51</sys_updated_on>
+        <table_name>db_image</table_name>
+        <table_sys_id>269a31e43b415f908263d1a693e45aa2</table_sys_id>
+    </sys_attachment>
+    <sys_attachment_doc action="INSERT_OR_UPDATE">
+        <data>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</data>
+        <length>5304</length>
+        <position>0</position>
+        <sys_attachment display_value="appercut/public/mkjs/images/fighters/lux/left/backward-jump/7.png" sys_id="629a31e43b415f908263d1a693e45aa8">629a31e43b415f908263d1a693e45aa8</sys_attachment>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-06 00:38:51</sys_created_on>
+        <sys_id>229a31e43b415f908263d1a693e45aaa</sys_id>
+    </sys_attachment_doc>
+</record_update>

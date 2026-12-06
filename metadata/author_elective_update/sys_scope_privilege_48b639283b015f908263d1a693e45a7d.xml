@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_scope_privilege">
+    <sys_scope_privilege action="DELETE">
+        <operation>read</operation>
+        <source_scope display_value="LF MCP App">1375f5603b015f908263d1a693e45a99</source_scope>
+        <status>allowed</status>
+        <sys_class_name>sys_scope_privilege</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-06 00:21:45</sys_created_on>
+        <sys_id>48b639283b015f908263d1a693e45a7d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>sys_aix_widget</sys_name>
+        <sys_package display_value="LF MCP App" source="x_snc_lf_mcp_app">1375f5603b015f908263d1a693e45a99</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="LF MCP App">1375f5603b015f908263d1a693e45a99</sys_scope>
+        <sys_update_name>sys_scope_privilege_48b639283b015f908263d1a693e45a7d</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 00:21:45</sys_updated_on>
+        <target_name>sys_aix_widget</target_name>
+        <target_scope display_value="Global">global</target_scope>
+        <target_type>sys_db_object</target_type>
+    </sys_scope_privilege>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="LF MCP App">1375f5603b015f908263d1a693e45a99</application>
+        <file_path/>
+        <instance_id>37260ac93b5e4bd09aefe747f4e45a3b</instance_id>
+        <instance_name/>
+        <merge_base/>
+        <name>sys_scope_privilege_48b639283b015f908263d1a693e45a7d</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_scope_privilege"><sys_scope_privilege action="INSERT_OR_UPDATE"><operation>read</operation><source_scope display_value="LF MCP App">1375f5603b015f908263d1a693e45a99</source_scope><status>allowed</status><sys_class_name>sys_scope_privilege</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-06 00:21:45</sys_created_on><sys_id>48b639283b015f908263d1a693e45a7d</sys_id><sys_mod_count>0</sys_mod_count><sys_name>sys_aix_widget</sys_name><sys_package display_value="LF MCP App" source="x_snc_lf_mcp_app">1375f5603b015f908263d1a693e45a99</sys_package><sys_policy/><sys_scope display_value="LF MCP App">1375f5603b015f908263d1a693e45a99</sys_scope><sys_update_name>sys_scope_privilege_48b639283b015f908263d1a693e45a7d</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-06 00:21:45</sys_updated_on><target_name>sys_aix_widget</target_name><target_scope display_value="Global">global</target_scope><target_type>sys_db_object</target_type></sys_scope_privilege></record_update>]]></payload>
+        <payload_hash>546717265</payload_hash>
+        <record_name>sys_aix_widget</record_name>
+        <reverted_from/>
+        <source>667fac003bc997908263d1a693e45aaf</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-06 00:21:45</sys_created_on>
+        <sys_id>80b639283b015f908263d1a693e45a82</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a248ba68460000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 00:21:45</sys_updated_on>
+        <type>Cross scope privilege</type>
+        <update_guid>0cb63928f8015f90ffc9820d169de380</update_guid>
+        <update_guid_history>0cb63928f8015f90ffc9820d169de380:546717265</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-06 00:57:14</sys_created_on>
+        <sys_db_object display_value="" name="sys_scope_privilege">sys_scope_privilege</sys_db_object>
+        <sys_id>139c47ca10b44640a2510c4e6b700bc4</sys_id>
+        <sys_metadata>48b639283b015f908263d1a693e45a7d</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>sys_aix_widget</sys_name>
+        <sys_package display_value="LF MCP App" source="x_snc_lf_mcp_app">1375f5603b015f908263d1a693e45a99</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="LF MCP App">1375f5603b015f908263d1a693e45a99</sys_scope>
+        <sys_scope_delete display_value="">0f2d580f4ae04c7882e9a52209d48de4</sys_scope_delete>
+        <sys_update_name>sys_scope_privilege_48b639283b015f908263d1a693e45a7d</sys_update_name>
+        <sys_update_version display_value="sys_scope_privilege_48b639283b015f908263d1a693e45a7d">80b639283b015f908263d1a693e45a82</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 00:57:14</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

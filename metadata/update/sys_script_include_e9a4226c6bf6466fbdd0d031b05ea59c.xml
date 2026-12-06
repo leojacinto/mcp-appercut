@@ -1,0 +1,456 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_lf_mcp_app.PortalKombatApp</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Returns the standalone MCP Appercut canvas game as a single HTML document via getTemplate(). The document carries three placeholder tokens that are string-replaced server side before the HTML is attached to the sn_mcp_resource record: the quoted "__SPRITES_JSON__" token becomes a JSON object literal of spriteKey -&gt; data URL, the /*__MKJS__*/ token becomes the verbatim mk.js engine source, and the bare __BUILD_STAMP__ token becomes a build timestamp.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>PortalKombatApp</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var PortalKombatApp = Class.create()
+
+PortalKombatApp.prototype = {
+    initialize: function () {},
+
+    /**
+     * Returns the MCP Appercut MCP App HTML document as one string.
+     *
+     * This is NOT a reimplementation of the game. It embeds the original
+     * mk.js engine from the MCP Appercut AIX widget verbatim, so the
+     * controls, the 28 move types, the collision rules and the physics are
+     * the real ones rather than an approximation.
+     *
+     * Three placeholder tokens are string-replaced server side before the
+     * HTML is attached to the sn_mcp_resource record:
+     *
+     *   "__SPRITES_JSON__"  replace the quoted token (quotes included) with a
+     *                       JSON object literal mapping each sprite path
+     *                       relative to mk.config.IMAGES to a data URI, e.g.
+     *                       'fighters/lux/right/stand/0.png' and
+     *                       'arenas/0/arena.png'.
+     *   /*__MKJS__*\/       replace with the verbatim mk.js source, with its
+     *                       trailing `export default mk` swapped for
+     *                       `window.mk = mk`.
+     *   __BUILD_STAMP__     replace the bare token with a build timestamp.
+     *
+     * Layout, CSS, life bars, player names, winner banner and the control
+     * hint strings are reproduced from the AIX widget so the MCP view matches
+     * what the real app shows.
+     */
+    getTemplate: function () {
+        var head = [
+            '<!DOCTYPE html>',
+            "<html lang='en'>",
+            '<head>',
+            "<meta charset='utf-8'>",
+            "<meta name='viewport' content='width=device-width, initial-scale=1'>",
+            '<title>MCP Appercut</title>',
+            '<style>',
+            '  html, body { margin: 0; padding: 0; background: #000; }',
+            '  .es-root {',
+            '    display: flex;',
+            '    flex-direction: column;',
+            '    align-items: center;',
+            '    gap: 0.75rem;',
+            '    padding: 1rem;',
+            '    font-family: Verdana, sans-serif;',
+            '  }',
+            '  .es-mode-tabs { display: flex; gap: 0.5rem; }',
+            '  .es-tab {',
+            '    cursor: pointer;',
+            '    font: inherit;',
+            '    font-size: 12px;',
+            '    padding: 5px 12px;',
+            '    border-radius: 4px;',
+            '    border: 1px solid #6b7280;',
+            '    background: transparent;',
+            '    color: #e5e7eb;',
+            '  }',
+            '  .es-tab.is-active { background: #2563eb; border-color: #2563eb; color: #fff; }',
+            '  .es-scaler { transform-origin: top center; }',
+            '  .es-arena-wrap {',
+            '    position: relative;',
+            '    width: 600px;',
+            '    height: 400px;',
+            '    border-radius: 10px;',
+            '    background-color: #000;',
+            '  }',
+            '  .es-arena { width: 100%; height: 100%; position: absolute; top: 0; left: 0; }',
+            '  .es-arena canvas {',
+            '    border: 3px solid #fff;',
+            '    border-radius: 5px;',
+            '    background-color: #777;',
+            '  }',
+            '  .es-lifebar {',
+            '    width: 200px;',
+            '    height: 15px;',
+            '    background-color: red;',
+            '    position: absolute;',
+            '    top: 30px;',
+            '  }',
+            '  .es-lifebar-p1 { left: 20px; border-bottom-right-radius: 15px; }',
+            '  .es-lifebar-p2 { right: 20px; border-bottom-left-radius: 15px; }',
+            '  .es-life { height: 100%; background-color: #3cd400; }',
+            '  .es-lifebar-p1 .es-life { border-bottom-right-radius: 15px; float: left; }',
+            '  .es-lifebar-p2 .es-life { border-bottom-left-radius: 15px; float: right; }',
+            '  .es-player-name {',
+            '    color: #fff;',
+            '    font-weight: bold;',
+            '    font-style: italic;',
+            '    font-size: 14px;',
+            '    position: absolute;',
+            '    top: 10px;',
+            '  }',
+            '  .es-player-name-p1 { left: 30px; }',
+            '  .es-player-name-p2 { right: 30px; }',
+            '  .es-winner-banner {',
+            '    position: absolute;',
+            '    top: 50%;',
+            '    left: 50%;',
+            '    transform: translate(-50%, -50%);',
+            '    color: #fff;',
+            '    font-weight: bold;',
+            '    font-size: 22px;',
+            '    text-shadow: 2px 2px 4px #000;',
+            '    text-align: center;',
+            '  }',
+            '  .es-restart {',
+            '    cursor: pointer;',
+            '    font: inherit;',
+            '    font-size: 12px;',
+            '    margin-top: 8px;',
+            '    padding: 5px 12px;',
+            '    border-radius: 4px;',
+            '    border: 1px solid #fff;',
+            '    background: #111;',
+            '    color: #fff;',
+            '  }',
+            '  .es-hint {',
+            '    color: #9ca3af;',
+            '    font-size: 12px;',
+            '    text-align: center;',
+            '    max-width: 600px;',
+            '    margin: 0;',
+            '  }',
+            '  .es-error { color: #d92d20; font-size: 13px; }',
+            '  .stamp { color: #4b5563; font-size: 10px; }',
+            '  .hidden { display: none !important; }',
+            '</style>',
+            '</head>',
+            '<body>',
+            "<div class='es-root'>",
+            "  <div class='es-mode-tabs' role='tablist'>",
+            "    <button type='button' role='tab' class='es-tab is-active' id='tab-basic'>Basic (1 Player)</button>",
+            "    <button type='button' role='tab' class='es-tab' id='tab-multiplayer'>Multiplayer (2 Players)</button>",
+            '  </div>',
+            "  <p class='es-error hidden' id='err'></p>",
+            "  <div class='es-scaler' id='scaler'>",
+            "    <div class='es-arena-wrap'>",
+            "      <div class='es-arena' id='arena'></div>",
+            "      <div class='es-lifebar es-lifebar-p1'><div class='es-life' id='life1' style='width:100%'></div></div>",
+            "      <div class='es-lifebar es-lifebar-p2'><div class='es-life' id='life2' style='width:100%'></div></div>",
+            "      <div class='es-player-name es-player-name-p1'>Lux</div>",
+            "      <div class='es-player-name es-player-name-p2'>Javawookie</div>",
+            "      <div class='es-winner-banner hidden' id='banner'></div>",
+            '    </div>',
+            '  </div>',
+            "  <p class='es-hint' id='hint'></p>",
+            "  <p class='stamp'>MCP Appercut &mdash; build __BUILD_STAMP__</p>",
+            '</div>',
+            '<script>',
+        ]
+
+        /*
+         * MCP Apps host bridge. The spec makes the view open the conversation:
+         * the host MUST NOT send it anything until it receives
+         * ui/notifications/initialized, and a silent view shows as a blank
+         * frame until the host times out.
+         */
+        var bridge = [
+            '(function () {',
+            "    'use strict';",
+            '    if (window.parent === window) return;',
+            '    var HOST = window.parent;',
+            '    var INIT_ID = 1;',
+            '    var RETRY_ID = 2;',
+            '    var announced = false;',
+            '    var timer = null;',
+            '',
+            '    function post(msg) {',
+            "        try { HOST.postMessage(msg, '*'); } catch (err) {}",
+            '    }',
+            '',
+            '    function announce() {',
+            '        if (announced) return;',
+            '        announced = true;',
+            '        if (timer) { clearTimeout(timer); timer = null; }',
+            "        post({ jsonrpc: '2.0', method: 'ui/notifications/initialized', params: {} });",
+            '    }',
+            '',
+            '    function initialize(method, id) {',
+            '        post({',
+            "            jsonrpc: '2.0',",
+            '            id: id,',
+            '            method: method,',
+            '            params: {',
+            "                appInfo: { name: 'MCP Appercut', version: '1.0.0' },",
+            '                appCapabilities: {},',
+            "                protocolVersion: '2025-06-18',",
+            "                clientInfo: { name: 'MCP Appercut', version: '1.0.0' },",
+            '                capabilities: {}',
+            '            }',
+            '        });',
+            '    }',
+            '',
+            "    window.addEventListener('message', function (e) {",
+            '        var d = e.data;',
+            "        if (!d || d.jsonrpc !== '2.0') return;",
+            '        if (d.id === INIT_ID || d.id === RETRY_ID) {',
+            '            if (d.error && d.id === INIT_ID) {',
+            "                initialize('initialize', RETRY_ID);",
+            '                return;',
+            '            }',
+            '            announce();',
+            '            return;',
+            '        }',
+            '        if (d.id && d.method) {',
+            "            post({ jsonrpc: '2.0', id: d.id, error: { code: -32601, message: 'Method not found: ' + d.method } });",
+            '        }',
+            '    }, false);',
+            '',
+            "    initialize('ui/initialize', INIT_ID);",
+            '    timer = setTimeout(announce, 1500);',
+            '}());',
+            '',
+        ]
+
+        /*
+         * Sprite source. The art must be inlined as data: URIs, not fetched.
+         * The host writes this document into a sandboxed iframe with an
+         * opaque origin ('null'), so `img-src 'self'` matches nothing and a
+         * request to the instance is blocked regardless of what
+         * sn_mcp_apps.csp declares. The spec's default app CSP does allow
+         * `img-src 'self' data:`.
+         *
+         * mk.js builds sources as
+         * mk.config.IMAGES + 'fighters/<name>/<orientation>/<move>/<n>.png'
+         * via document.createElement('img'), so patching the src setter on
+         * HTMLImageElement redirects every sprite and arena load to its
+         * inlined copy.
+         */
+        var assets = [
+            'var PK_SPRITES = "__SPRITES_JSON__";',
+            '(function () {',
+            "    'use strict';",
+            "    if (typeof PK_SPRITES === 'string') return;",
+            '',
+            '    function resolve(v) {',
+            '        if (!v) return v;',
+            '        var s = String(v);',
+            "        if (s.indexOf('data:') === 0) return s;",
+            "        var i = s.indexOf('images/');",
+            '        var key = i > -1 ? s.substring(i + 7) : s;',
+            '        return PK_SPRITES[key] || s;',
+            '    }',
+            '',
+            '    var proto = window.HTMLImageElement && window.HTMLImageElement.prototype;',
+            '    if (proto) {',
+            "        var d = Object.getOwnPropertyDescriptor(proto, 'src');",
+            '        if (d && d.set) {',
+            "            Object.defineProperty(proto, 'src', {",
+            '                configurable: true,',
+            '                enumerable: d.enumerable,',
+            '                get: function () { return d.get.call(this); },',
+            '                set: function (v) { d.set.call(this, resolve(v)); }',
+            '            });',
+            '        }',
+            '        var sa = proto.setAttribute;',
+            '        proto.setAttribute = function (n, v) {',
+            "            return sa.call(this, n, String(n).toLowerCase() === 'src' ? resolve(v) : v);",
+            '        };',
+            '    }',
+            '}());',
+            '',
+        ]
+
+        var engine = ['/*__MKJS__*/', '']
+
+        /*
+         * Boot glue, mirroring the AIX widget's _startGame / _restartGame.
+         */
+        var boot = [
+            '(function () {',
+            "    'use strict';",
+            '',
+            '    var mk = window.mk;',
+            "    var arenaEl = document.getElementById('arena');",
+            "    var life1 = document.getElementById('life1');",
+            "    var life2 = document.getElementById('life2');",
+            "    var banner = document.getElementById('banner');",
+            "    var hint = document.getElementById('hint');",
+            "    var errEl = document.getElementById('err');",
+            "    var scaler = document.getElementById('scaler');",
+            "    var tabBasic = document.getElementById('tab-basic');",
+            "    var tabMulti = document.getElementById('tab-multiplayer');",
+            '',
+            '    var HINTS = {',
+            "        basic: 'Keyboard: Arrow keys to move/jump, Shift to block, A/S/D/F to punch and kick.',",
+            "        multiplayer: 'P1: Y/G/H/J to move, Shift to block, A/S/D/F to attack. P2: arrow keys to move, Ctrl to block, O/P/[/] to attack.'",
+            '    };',
+            '',
+            '    var ARENA_WIDTH = 600;',
+            '    var ARENA_HEIGHT = 400;',
+            "    var mode = 'basic';",
+            '    var started = false;',
+            '',
+            '    function fail(msg) {',
+            "        errEl.className = 'es-error';",
+            "        errEl.textContent = 'Failed to start MCP Appercut: ' + msg;",
+            '    }',
+            '',
+            '    if (!mk || typeof mk.start !== \'function\') {',
+            "        fail('the mk.js engine was not injected into this resource.');",
+            '        return;',
+            '    }',
+            "    if (typeof PK_SPRITES === 'string') {",
+            "        fail('sprite data was never injected into this resource.');",
+            '        return;',
+            '    }',
+            '',
+            '    /* Scale the fixed 600x400 arena down to the host container. */',
+            '    function fit() {',
+            '        var avail = document.documentElement.clientWidth - 32;',
+            '        var s = Math.min(1, avail / ARENA_WIDTH);',
+            '        if (s <= 0) s = 1;',
+            "        scaler.style.transform = 'scale(' + s + ')';",
+            "        scaler.style.height = (ARENA_HEIGHT * s) + 'px';",
+            '    }',
+            '',
+            '    function setLife(name, life) {',
+            "        var el = name === 'lux' ? life1 : life2;",
+            "        el.style.width = Math.max(0, life) + '%';",
+            '    }',
+            '',
+            '    function stop() {',
+            '        if (mk.game) {',
+            '            try { mk.reset.call(mk); } catch (e) {}',
+            '        }',
+            '        while (arenaEl.firstChild) arenaEl.removeChild(arenaEl.firstChild);',
+            '        started = false;',
+            '    }',
+            '',
+            '    function start() {',
+            '        if (started) return;',
+            '        started = true;',
+            "        banner.className = 'es-winner-banner hidden';",
+            "        banner.innerHTML = '';",
+            "        life1.style.width = '100%';",
+            "        life2.style.width = '100%';",
+            "        errEl.className = 'es-error hidden';",
+            '        hint.textContent = HINTS[mode];',
+            '',
+            '        try {',
+            '            mk.start({',
+            '                arena: {',
+            '                    container: arenaEl,',
+            '                    arena: mk.arenas.types.TOWER,',
+            '                    width: ARENA_WIDTH,',
+            '                    height: ARENA_HEIGHT',
+            '                },',
+            "                fighters: [{ name: 'lux' }, { name: 'javawookie' }],",
+            '                gameType: mode,',
+            '                callbacks: {',
+            '                    attack: function (fighter, opponent) {',
+            '                        setLife(opponent.getName(), opponent.getLife());',
+            '                    },',
+            "                    'game-end': function (fighter) {",
+            '                        var winner = mk.game.getOpponent(fighter);',
+            '                        var label = winner.getName();',
+            "                        label = label === 'lux' ? 'Lux' : 'Javawookie';",
+            "                        banner.className = 'es-winner-banner';",
+            "                        banner.innerHTML = '';",
+            '                        banner.appendChild(document.createTextNode(label + \' wins!\'));',
+            "                        var wrap = document.createElement('div');",
+            "                        var btn = document.createElement('button');",
+            "                        btn.className = 'es-restart';",
+            "                        btn.type = 'button';",
+            "                        btn.textContent = 'Rematch';",
+            "                        btn.addEventListener('click', restart, false);",
+            '                        wrap.appendChild(btn);',
+            '                        banner.appendChild(wrap);',
+            '                    }',
+            '                }',
+            '            });',
+            '        } catch (e) {',
+            '            started = false;',
+            '            fail(e && e.message ? e.message : String(e));',
+            '        }',
+            '    }',
+            '',
+            '    function restart() {',
+            '        stop();',
+            '        start();',
+            '    }',
+            '',
+            '    function setMode(next) {',
+            '        if (next === mode) return;',
+            '        mode = next;',
+            "        tabBasic.className = 'es-tab' + (mode === 'basic' ? ' is-active' : '');",
+            "        tabMulti.className = 'es-tab' + (mode === 'multiplayer' ? ' is-active' : '');",
+            '        restart();',
+            '    }',
+            '',
+            "    tabBasic.addEventListener('click', function () { setMode('basic'); }, false);",
+            "    tabMulti.addEventListener('click', function () { setMode('multiplayer'); }, false);",
+            "    window.addEventListener('resize', fit, false);",
+            '',
+            '    /* Keep the game keys from scrolling the host frame. */',
+            '    var SWALLOW = {',
+            '        37: 1, 38: 1, 39: 1, 40: 1, 16: 1, 17: 1,',
+            '        65: 1, 83: 1, 68: 1, 70: 1,',
+            '        89: 1, 71: 1, 72: 1, 74: 1,',
+            '        80: 1, 219: 1, 221: 1, 220: 1',
+            '    };',
+            "    window.addEventListener('keydown', function (e) {",
+            '        if (SWALLOW[e.keyCode]) e.preventDefault();',
+            '    }, false);',
+            "    window.addEventListener('click', function () {",
+            '        try { window.focus(); } catch (err) {}',
+            '    }, false);',
+            '',
+            '    try { window.focus(); } catch (err) {}',
+            '    fit();',
+            '    start();',
+            '}());',
+        ]
+
+        var tail = ['<\/script>', '</body>', '</html>', '']
+
+        return head
+            .concat(bridge)
+            .concat(assets)
+            .concat(engine)
+            .concat(boot)
+            .concat(tail)
+            .join('\n')
+    },
+
+    type: 'PortalKombatApp',
+}
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-06 00:20:08</sys_created_on>
+        <sys_id>e9a4226c6bf6466fbdd0d031b05ea59c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>PortalKombatApp</sys_name>
+        <sys_package display_value="LF MCP App" source="x_snc_lf_mcp_app">1375f5603b015f908263d1a693e45a99</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="LF MCP App">1375f5603b015f908263d1a693e45a99</sys_scope>
+        <sys_update_name>sys_script_include_e9a4226c6bf6466fbdd0d031b05ea59c</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 00:20:08</sys_updated_on>
+    </sys_script_include>
+</record_update>
