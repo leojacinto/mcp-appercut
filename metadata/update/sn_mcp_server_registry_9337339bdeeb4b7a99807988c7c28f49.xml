@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sn_mcp_server_registry">
     <sn_mcp_server_registry action="INSERT_OR_UPDATE">
-        <added_tools>1</added_tools>
+        <added_tools>2</added_tools>
         <label>MCP Appercut</label>
         <name>x_snc_lf_mcp_app.appercut</name>
-        <short_description>Serves the MCP Appercut MCP app, a playable canvas fighting game rendered by the client.</short_description>
+        <short_description>Serves two MCP apps: MCP Appercut, a playable canvas fighting game, and an ITSM Dashboard drawn with D3.js.</short_description>
         <source>custom</source>
         <status>active</status>
         <sys_class_name>sn_mcp_server_registry</sys_class_name>

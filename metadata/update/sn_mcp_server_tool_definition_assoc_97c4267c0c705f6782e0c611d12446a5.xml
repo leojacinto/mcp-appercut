@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sn_mcp_server_tool_definition_assoc">
+    <sn_mcp_server_tool_definition_assoc action="INSERT_OR_UPDATE">
+        <enabled>true</enabled>
+        <mcp_server display_value="MCP Appercut">9337339bdeeb4b7a99807988c7c28f49</mcp_server>
+        <sys_class_name>sn_mcp_server_tool_definition_assoc</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-06 00:20:07</sys_created_on>
+        <sys_id>97c4267c0c705f6782e0c611d12446a5</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>MCP Appercut.ITSM Dashboard</sys_name>
+        <sys_package display_value="LF MCP App" source="x_snc_lf_mcp_app">1375f5603b015f908263d1a693e45a99</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="LF MCP App">1375f5603b015f908263d1a693e45a99</sys_scope>
+        <sys_update_name>sn_mcp_server_tool_definition_assoc_97c4267c0c705f6782e0c611d12446a5</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 01:13:05</sys_updated_on>
+        <tool_definition display_value="ITSM Dashboard">bcce316a2d095677bae8f1b4d2d9d507</tool_definition>
+        <visibility>model_app</visibility>
+    </sn_mcp_server_tool_definition_assoc>
+</record_update>

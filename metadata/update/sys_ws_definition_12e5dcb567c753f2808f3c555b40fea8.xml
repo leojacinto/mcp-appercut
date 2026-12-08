@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_definition">
+    <sys_ws_definition action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <base_uri>/api/x_snc_lf_mcp_app/itsm_dashboard</base_uri>
+        <consumes>application/json</consumes>
+        <default_version>v1</default_version>
+        <is_versioned>true</is_versioned>
+        <name>ITSM Dashboard API</name>
+        <namespace>x_snc_lf_mcp_app</namespace>
+        <produces>application/json</produces>
+        <service_id>itsm_dashboard</service_id>
+        <short_description>Counts from the standard incident table for the ITSM Dashboard MCP app.</short_description>
+        <sys_class_name>sys_ws_definition</sys_class_name>
+        <sys_id>12e5dcb567c753f2808f3c555b40fea8</sys_id>
+        <sys_name>ITSM Dashboard API</sys_name>
+        <sys_package display_value="LF MCP App" source="x_snc_lf_mcp_app">1375f5603b015f908263d1a693e45a99</sys_package>
+        <sys_scope display_value="LF MCP App">1375f5603b015f908263d1a693e45a99</sys_scope>
+        <sys_update_name>sys_ws_definition_12e5dcb567c753f2808f3c555b40fea8</sys_update_name>
+    </sys_ws_definition>
+</record_update>

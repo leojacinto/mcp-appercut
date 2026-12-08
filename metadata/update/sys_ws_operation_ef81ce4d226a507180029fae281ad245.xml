@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_operation">
+    <sys_ws_operation action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <consumes>application/json</consumes>
+        <http_method>GET</http_method>
+        <name>ITSM Dashboard Data</name>
+        <produces>application/json</produces>
+        <relative_path>/data</relative_path>
+        <requires_acl_authorization>false</requires_acl_authorization>
+        <requires_authentication>true</requires_authentication>
+        <requires_snc_internal_role>false</requires_snc_internal_role>
+        <short_description>Incident counts by priority, state and category.</short_description>
+        <web_service_definition>12e5dcb567c753f2808f3c555b40fea8</web_service_definition>
+        <web_service_version>12eaac1609005c25a1b82921bc62a3a6</web_service_version>
+        <operation_script><![CDATA[(function process(/*RESTAPIRequest*/ request, /*RESTAPIResponse*/ response) {
+    // Standard ITSM dashboard data. Reads only the out-of-the-box incident table.
+    function counts(field, query) {
+        var rows = [];
+        var ga = new GlideAggregate('incident');
+        if (query) ga.addEncodedQuery(query);
+        ga.addAggregate('COUNT');
+        ga.groupBy(field);
+        ga.orderBy(field);
+        ga.query();
+        while (ga.next()) {
+            rows.push({ label: String(ga.getDisplayValue(field) || '(none)'), value: parseInt(ga.getAggregate('COUNT'), 10) });
+        }
+        return rows;
+    }
+    function total(query) {
+        var ga = new GlideAggregate('incident');
+        if (query) ga.addEncodedQuery(query);
+        ga.addAggregate('COUNT');
+        ga.query();
+        return ga.next() ? parseInt(ga.getAggregate('COUNT'), 10) : 0;
+    }
+    return {
+        generated: new GlideDateTime().getValue(),
+        total: total(''),
+        open: total('active=true'),
+        critical_high: total('active=true^priority<=2'),
+        unassigned: total('active=true^assigned_toISEMPTY'),
+        by_priority: counts('priority', 'active=true'),
+        by_state: counts('state', ''),
+        by_category: counts('category', 'active=true')
+    };
+})(request, response)]]></operation_script>
+        <sys_class_name>sys_ws_operation</sys_class_name>
+        <sys_id>ef81ce4d226a507180029fae281ad245</sys_id>
+        <sys_name>ITSM Dashboard Data</sys_name>
+        <sys_package display_value="LF MCP App" source="x_snc_lf_mcp_app">1375f5603b015f908263d1a693e45a99</sys_package>
+        <sys_scope display_value="LF MCP App">1375f5603b015f908263d1a693e45a99</sys_scope>
+        <sys_update_name>sys_ws_operation_ef81ce4d226a507180029fae281ad245</sys_update_name>
+    </sys_ws_operation>
+</record_update>

@@ -6,3 +6,14 @@ target/
 *.tsbuildinfo
 .jest_cache
 .env
+
+# local promo audio (not for the repo)
+*.mp3
+guide/*.wav
+guide/render/
+guide/renders/
+*.mp4
+# guide screenshots (originals, some unblurred): not for the repo
+/sn*.png
+# promo (local only)
+guide/Appercut Square.HTML

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sn_mcp_tool_definition">
+    <sn_mcp_tool_definition action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <annotations/>
+        <description>Shows the standard ITSM incident dashboard as D3.js charts (open incidents by priority, incidents by state, open incidents by category, plus headline counts). Call this tool whenever the user says "Show ITSM details", or asks for an ITSM dashboard, an incident overview or incident statistics. The charts render inside the MCP app iframe from the data this tool returns; text-only clients receive the same counts as JSON.</description>
+        <duplicated_from/>
+        <feature_flag_id/>
+        <label>ITSM Dashboard</label>
+        <mcp_app display_value="x_snc_lf_mcp_app.itsm_dashboard">77e30f739c935d858b76b9e189c9919e</mcp_app>
+        <name>x_snc_lf_mcp_app.itsm_dashboard</name>
+        <servers_associated>MCP Appercut</servers_associated>
+        <source>custom</source>
+        <sys_class_name>sn_mcp_tool_definition</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-06 00:20:07</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>bcce316a2d095677bae8f1b4d2d9d507</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>ITSM Dashboard</sys_name>
+        <sys_package display_value="LF MCP App" source="x_snc_lf_mcp_app">1375f5603b015f908263d1a693e45a99</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="LF MCP App">1375f5603b015f908263d1a693e45a99</sys_scope>
+        <sys_update_name>sn_mcp_tool_definition_bcce316a2d095677bae8f1b4d2d9d507</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 00:20:07</sys_updated_on>
+        <tool_access_roles/>
+        <tool_artifact_id>{"sysId":"ef81ce4d226a507180029fae281ad245","httpMethod":"GET","route":"/x_snc_lf_mcp_app/v1/itsm_dashboard/data"}</tool_artifact_id>
+        <tool_category display_value="REST API">4a95b371ff363210e9f3ffffffffffbb</tool_category>
+    </sn_mcp_tool_definition>
+</record_update>

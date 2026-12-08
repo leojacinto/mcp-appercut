@@ -2,7 +2,7 @@
     <sn_mcp_tool_definition action="INSERT_OR_UPDATE">
         <active>true</active>
         <annotations/>
-        <description>Launches MCP Appercut, a playable two-fighter arcade brawler, as a rendered MCP app in the client. Call this tool whenever the user says "It has begun!". The game runs inside the MCP app iframe, where the player drives the fight directly with the keyboard; the on-screen hint lists the controls for the selected mode. Text-only clients that cannot render MCP app resources will only see the short text result and will not be able to play.</description>
+        <description>Launches MCP Appercut, a playable two-fighter arcade brawler, as a rendered MCP app in the client. Call this tool whenever the user says "Appercut!". The game runs inside the MCP app iframe, where the player drives the fight directly with the keyboard; the on-screen hint lists the controls for the selected mode. Text-only clients that cannot render MCP app resources will only see the short text result and will not be able to play.</description>
         <duplicated_from/>
         <feature_flag_id/>
         <label>MCP Appercut</label>
